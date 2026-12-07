@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>The Richest Collection — Book Shop</title>
+    <meta name="description" content="Books by Richest: Hard Truths for Soft Hearts, Become the Villain, Letters I Never Sent, Read It Twice, and The Glow Up. Ebook $5.99." />
+    <style>
+      *{box-sizing:border-box}
+      :root{
+        --bg:#FFFFFF;
+        --card:#FFFFFF;
+        --ink:#0F1111;
+        --ink-soft:#333333;
+        --muted:#565959;
+        --line:#D5D9D9;
+        --line-dark:#888C8C;
+        --link:#007185;
+        --link-hover:#C7511F;
+        --buy:#FFD814;
+        --buy-hover:#F7CA00;
+        --buy-border:#FCD200;
+        --chip:#F0F2F2;
+        --chip-hover:#E3E6E6;
+        --selected-bg:#FEF8F2;
+        --selected-border:#E77600;
+        --shadow:0 2px 5px rgba(15,17,17,.08);
+        --shadow-lg:0 8px 28px rgba(15,17,17,.22);
+      }
+      html{background:var(--bg)}
+      body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-size:14.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
+      body.locked{overflow:hidden}
+      img{display:block;max-width:100%}
+      a{color:var(--link);text-decoration:none}
+      a:hover{color:var(--link-hover);text-decoration:underline}
+      button{font-family:inherit}
+      .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+      .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+      /* ---------- Header ---------- */
+      .header{padding:16px 0 14px;border-bottom:1px solid var(--line)}
+      .header-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+      .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+      .brand:hover{text-decoration:none;color:var(--ink)}
+      .brand .avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--line)}
+      .shop-name{font-size:20px;font-weight:700;color:var(--ink);line-height:1.15;white-space:nowrap}
+      .search{flex:1;min-width:180px;max-width:480px;display:flex;align-items:stretch;background:#fff;border:1px solid var(--line-dark);border-radius:4px;overflow:hidden}
+      .search:focus-within{box-shadow:0 0 0 3px rgba(255,216,20,.45);border-color:var(--buy-border)}
+      .search input{flex:1;border:none;padding:8px 12px;font-size:14.5px;color:var(--ink);outline:none;min-height:38px;background:transparent;min-width:0}
+      .search button{border:none;border-left:1px solid var(--buy-border);background:var(--buy);padding:8px 18px;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--ink);min-height:38px;flex:none}
+      .search button:hover{background:var(--buy-hover)}
+      .header-tiktok{margin-left:auto;font-size:13.5px;font-weight:600;white-space:nowrap;color:var(--link)}
+      .header-tiktok:hover{color:var(--link-hover)}
+
+      /* ---------- Listings ---------- */
+      .results-count{color:var(--muted);font-size:13.5px;padding:16px 0 0;margin:0}
+      .results-count span{color:var(--ink-soft)}
+      .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:20px;margin-top:18px}
+      .product{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 14px 16px;box-shadow:none}
+      .product .cover{display:block;width:100%;background:none;border:none;padding:0;cursor:pointer}
+      .product .cover img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:4px;border:1px solid #EAEDED}
+      .product .info{padding-top:12px}
+      .product h2{font-size:16px;font-weight:700;line-height:1.25;margin:0 0 2px}
+      .product h2 a{color:var(--ink)}
+      .product h2 a:hover{color:var(--link-hover);text-decoration:none}
+      .product .subtitle{font-size:13px;color:var(--muted);margin:0 0 2px}
+      .product .byline{font-size:12.5px;color:var(--ink-soft);margin:0 0 3px}
+      .product .meta{font-size:12px;color:var(--muted);margin:0 0 12px}
+      .fmt-row{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px}
+      .fmt-label{display:inline-block;border:1px solid var(--selected-border);border-radius:4px;background:var(--selected-bg);padding:7px 12px;font-size:12.5px;color:var(--ink);line-height:1.3;box-shadow:0 0 0 1px var(--selected-border) inset}
+      .fmt-label .fmt-price{font-weight:700;margin-left:4px;color:var(--ink)}
+      .buy-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+      .price{font-size:20px;font-weight:700;color:var(--ink);line-height:1}
+      .price sup{font-size:11px;position:relative;top:-.45em;font-weight:600}
+      .btn-buy{display:inline-block;background:var(--buy);border:1px solid var(--buy-border);border-radius:999px;padding:9px 36px;font-size:13.5px;font-weight:500;color:var(--ink);cursor:pointer;text-align:center;text-decoration:none;min-height:38px;line-height:18px}
+      .btn-buy:hover{background:var(--buy-hover);color:var(--ink);text-decoration:none}
+      .no-results{display:none;color:var(--muted);font-size:14px;padding:30px 0}
+      .no-results.show{display:block}
+
+      /* ---------- Footer ---------- */
+      .footer{margin-top:44px;padding:18px 0 36px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+      .footer p{margin:3px 0}
+      .footer-links{display:flex;gap:8px 22px;flex-wrap:wrap;margin:0 0 10px}
+      .footer-links a{font-size:13px;font-weight:600;color:var(--link)}
+      .footer-links a:hover{color:var(--link-hover)}
+
+      /* ---------- Policy pages ---------- */
+      .policy-panel{position:fixed;inset:0;z-index:60;display:none;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto}
+      .policy-panel.open{display:flex}
+      .policy-card{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow-lg);width:min(760px,100%);padding:28px 30px;position:relative;margin:auto}
+      .policy-close{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer;color:var(--ink-soft);line-height:1;z-index:2}
+      .policy-close:hover{background:var(--chip)}
+      .policy-back{display:inline-block;font-size:13.5px;font-weight:600;margin:0 0 16px}
+      .policy-card h2{font-size:24px;font-weight:700;line-height:1.3;margin:0 0 4px;padding-right:40px}
+      .policy-updated{font-size:12.5px;color:var(--muted);margin:0 0 18px}
+      .policy-body h3{font-size:15px;font-weight:700;color:var(--ink);margin:20px 0 6px}
+      .policy-body h3:first-child{margin-top:0}
+      .policy-body p{margin:0 0 10px;line-height:1.65;font-size:14px;color:var(--ink-soft)}
+      .policy-body ul{margin:0 0 10px;padding-left:20px}
+      .policy-body li{line-height:1.65;font-size:14px;color:var(--ink-soft);margin:0 0 4px}
+      .policy-nav{display:flex;gap:8px 22px;flex-wrap:wrap;margin:24px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+      .policy-nav a{font-size:13.5px;font-weight:600}
+
+      /* ---------- Detail view ---------- */
+      .overlay{position:fixed;inset:0;background:rgba(15,17,17,.55);opacity:0;pointer-events:none;transition:opacity .18s ease;z-index:50}
+      .overlay.open{opacity:1;pointer-events:auto}
+      .detail-panel{position:fixed;inset:0;z-index:60;display:none;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto}
+      .detail-panel.open{display:flex}
+      .detail-card{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow-lg);width:min(920px,100%);padding:28px 30px;position:relative;margin:auto}
+      .detail-close{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer;color:var(--ink-soft);line-height:1;z-index:2}
+      .detail-close:hover{background:var(--chip)}
+      .detail-grid{display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:start}
+      .detail-grid .dcover img{width:100%;border-radius:4px;border:1px solid #EAEDED}
+      .detail-card h2{font-size:24px;font-weight:700;line-height:1.3;margin:0 0 3px;padding-right:40px}
+      .detail-card .dsubtitle{font-size:14px;color:var(--muted);margin:0 0 3px}
+      .detail-card .dbyline{font-size:13px;color:var(--ink-soft);margin:0 0 12px}
+      .detail-author{display:flex;align-items:center;gap:11px;padding:12px 0;margin:0 0 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+      .detail-author .avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--line)}
+      .detail-author .da-name{font-size:14px;font-weight:700;margin:0;line-height:1.25}
+      .detail-author .da-handle{font-size:12.5px;margin:0}
+      .detail-card .dmeta{font-size:12.5px;color:var(--muted);margin:0 0 14px}
+      .detail-card .inside{border-collapse:collapse;margin:16px 0 0;font-size:13.5px}
+      .detail-card .inside td{padding:5px 18px 5px 0;vertical-align:top;color:var(--ink-soft)}
+      .detail-card .inside td.k{font-weight:700;color:var(--ink);white-space:nowrap}
+      .detail-desc{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+      .detail-desc h3{font-size:16px;font-weight:700;color:var(--ink);margin:0 0 10px}
+      .detail-desc p{margin:0 0 12px;line-height:1.65;font-size:14px;color:var(--ink-soft)}
+      .detail-desc blockquote{margin:0;font-style:italic;color:var(--ink);line-height:1.6;font-size:14.5px}
+
+      @media (max-width:640px){
+        .wrap{padding:0 16px}
+        .header{padding-top:14px}
+        .search{max-width:none;flex-basis:100%;order:3}
+        .header-tiktok{margin-left:0}
+        .shop-name{font-size:18px}
+        .brand .avatar{width:42px;height:42px}
+        .grid{grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}
+        .grid .product{padding:11px 11px 13px}
+        .grid .product .info{padding-top:9px}
+        .grid .product h2{font-size:13.5px}
+        .grid .product .subtitle{font-size:12px}
+        .grid .product .byline{font-size:11.5px}
+        .grid .product .meta{font-size:11px;margin-bottom:9px}
+        .grid .fmt-label{font-size:11.5px;padding:6px 10px}
+        .grid .price{font-size:16px}
+        .grid .btn-buy{padding:8px 22px;font-size:12.5px;min-height:34px}
+        .detail-card{padding:22px 18px}
+        .policy-card{padding:22px 18px}
+        .detail-grid{grid-template-columns:1fr;gap:18px}
+        .detail-grid .dcover{max-width:180px}
+      }
+      @media (prefers-reduced-motion: reduce){ .overlay{transition:none} }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="header">
+        <div class="header-row">
+          <span class="brand">
+            <img loading="lazy" class="avatar" src="img/a101201509.jpg" alt="Profile picture of Richest" width="44" height="44" />
+            <span class="shop-name">The Richest Collection</span>
+          </span>
+          <div class="search">
+            <label class="sr-only" for="searchInput">Search books</label>
+            <input type="search" id="searchInput" placeholder="Search books" autocomplete="off" />
+            <button type="button" id="searchBtn">Search</button>
+          </div>
+          <a class="header-tiktok" href="https://www.tiktok.com/@b.right__" target="_blank" rel="noopener">@b.right__ on TikTok</a>
+        </div>
+      </header>
+
+      <main>
+        <p class="results-count" id="resultsCount"></p>
+        <div class="grid" id="grid"></div>
+        <p class="no-results" id="noResults">No books match your search.</p>
+      </main>
+
+      <footer class="footer">
+        <nav class="footer-links" aria-label="Policies and contact">
+          <a href="#terms" data-policy="terms">Terms of Service</a>
+          <a href="#privacy" data-policy="privacy">Privacy Policy</a>
+          <a href="#refund" data-policy="refund">Refund Policy</a>
+          <a href="#contact" data-policy="contact">Contact</a>
+        </nav>
+        <p>© 2026 Richest. All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+    <div class="detail-panel" id="detailPanel" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
+      <div class="detail-card" id="detailCard"></div>
+    </div>
+
+    <div class="policy-panel" id="policyPanel" role="dialog" aria-modal="true" aria-labelledby="policyTitle" hidden>
+      <div class="policy-card" id="policyCard"></div>
+    </div>
+
+    <script>
+      var PLANS = {
+        'hard-truths': 'plan_k2qRiWluYS15j',
+        'become-the-villain': 'plan_pLiSrXv8PLjyE',
+        'letters': 'plan_CRea9wMxrwA5b',
+        'read-it-twice': 'plan_Y3bpfIIX94BbB',
+        'the-glow-up': 'plan_ilt6kYZBXD5dK',
+        'soft-heart-sharp-mind': 'plan_v5GGothbJQzhx',
+        'the-roots-reach-hell-first': 'plan_uz2ZY9uq35e54',
+        'psalms-for-the-broken': 'plan_hFw03Gdsxi5d0',
+        'healing-in-silence': 'plan_jFajmZUwVb3Da',
+        '30-days-to-move-on': 'plan_dDVoCoOBxZEKw'
+      };
+
+      var PRODUCTS = [
+        {
+          id: 'hard-truths',
+          title: 'Hard Truths for Soft Hearts',
+          subtitle: 'a story about loving too much',
+          img: 'img/2c02325153.jpg',
+          alt: 'Cover of Hard Truths for Soft Hearts — a pencil-and-watercolour rose on cream paper',
+          desc: 'A story told in eighteen chapters, from The Last Biscuit to Enough of My Own — about giving everything to someone who kept taking, and the slow, honest work of becoming enough for yourself. The quotes live where the story puts them: in 3 a.m. notes and texts that were typed, read twice, and deleted.',
+          quote: '“I saw love in your eyes, until I realised it was the reflection of mine.”',
+          meta: '60 pages · 18 chapters',
+          inside: [
+            ['Pages', '60'],
+            ['Chapters', '18'],
+            ['First chapter', 'The Last Biscuit'],
+            ['Last chapter', 'Enough of My Own'],
+            ['Style', 'Story & prose, first person']
+          ],
+          price: 5.99
+        },
+        {
+          id: 'become-the-villain',
+          title: 'Become the Villain',
+          subtitle: 'protecting your peace without apology',
+          img: 'img/ef43ed89e2.jpg',
+          alt: 'Cover of Become the Villain — a thin sword with a single deep-red line on a near-black cover',
+          desc: 'Somewhere along the way, being nice started costing you pieces of yourself. This book is about taking them back: boundaries, cold decisiveness, and the peace you were told you don\u2019t deserve. Twelve chapters on learning to say no — with a quote page standing guard after each one. You are not the bad guy for refusing to be the fool.',
+          quote: '“Let them call you the villain. A villain is just a hero who stopped auditioning.”',
+          meta: '60 pages · 12 chapters · 12 quote pages',
+          inside: [
+            ['Pages', '60'],
+            ['Chapters', '12'],
+            ['Quote pages', '12 — one after each chapter'],
+            ['Themes', 'Boundaries · Saying no · Walking away'],
+            ['Opens with', 'Proverbs 4:23']
+          ],
+          price: 5.99
+        },
+        {
+          id: 'letters',
+          title: 'Letters I Never Sent',
+          subtitle: "everything I couldn't say out loud — Premium Edition",
+          img: 'img/fe596cc740.jpg',
+          alt: 'Premium Edition cover of Letters I Never Sent — a sealed envelope with a gold wax seal on pale paper, title in a handwritten hand',
+          desc: 'The texts you typed and deleted. The sorry that came too late to matter. The goodbye you never got to say. Twenty-seven letters, eleven poems and eight quote pages — all to the one who left, moving through Love, Doubt, Betrayal, Anger, Silence, Understanding, Letting Go and Peace. Read them once. Then let them go.',
+          quote: '“You did not break my heart. You broke my trust. The heart was just standing behind it.”',
+          meta: '60 pages · 27 letters · 11 poems',
+          inside: [
+            ['Pages', '60'],
+            ['Letters', '27'],
+            ['Poems', '11'],
+            ['Quote pages', '8'],
+            ['Parts', 'Love · Doubt · Betrayal · Anger · Silence · Understanding · Letting Go · Peace']
+          ],
+          price: 5.99
+        },
+        {
+          id: 'read-it-twice',
+          title: 'Read It Twice',
+          subtitle: 'why we go back to what broke us',
+          img: 'img/a5132379ec.jpg',
+          alt: 'Cover of Read It Twice — an open book below the white title on a deep plum cover',
+          desc: 'You already know how it ends. You reread it anyway. The old chats, the old songs, the door you swore was closed. This book is about the pull back, why relapse is part of healing, and how you finally close the book for good.',
+          quote: '“You already know how it ends. You reread it anyway.”',
+          meta: '60 pages · 12 chapters · 12 quote pages',
+          inside: [
+            ['Pages', '60'],
+            ['Chapters', '12'],
+            ['Quote pages', '12 — on memory and longing'],
+            ['Symbol', 'A dog-eared page'],
+            ['Story', 'Going back one more time'],
+            ['Inside', 'Prose on why the familiar feels like home, even when it hurts']
+          ],
+          price: 5.99
+        },
+        {
+          id: 'the-glow-up',
+          title: 'The Glow Up',
+          subtitle: 'the rebuild after the fall',
+          img: 'img/59f552b7dc.jpg',
+          alt: 'Cover of The Glow Up — real orange flames rising on a charcoal cover with a warm gold title',
+          desc: 'Heartbreak took you apart. This book puts you back together. The body, the money, the mind, the peace. Not to show them what they lost. To show yourself what you are.',
+          quote: '“Not to show them what they lost. To show yourself what you are.”',
+          meta: '60 pages · 12 chapters · 12 quote pages',
+          inside: [
+            ['Pages', '60'],
+            ['Chapters', '12'],
+            ['Quote pages', '12'],
+            ['Symbol', 'A burning match'],
+            ['Story', 'A transformation, inside and out'],
+            ['Chapters on', 'Discipline · Self-respect · Becoming unrecognisable to the person who left']
+          ],
+          price: 5.99
+        },
+        {
+          id: 'soft-heart-sharp-mind',
+          title: 'Soft Heart, Sharp Mind',
+          subtitle: 'kind is not the same as weak',
+          img: 'img/3aec11677a.jpg',
+          alt: 'Cover of Soft Heart, Sharp Mind — a feather laid across a blade in fine line on a cream cover with a steel-grey title',
+          desc: 'They told you your softness was the problem. It never was. This book is about keeping the heart open and the standards high. Feeling everything. Fooling for nothing.',
+          quote: '“Kind was never weak. It only looked that way to them.”',
+          meta: '60 pages · 12 chapters',
+          inside: [
+            ['Pages', '60'],
+            ['Chapters', '12'],
+            ['First chapter', 'The Giving Years'],
+            ['Last chapter', 'Soft Heart, Sharp Mind'],
+            ['Symbol', 'A feather across a blade'],
+            ['Opens with', 'Matthew 10:16']
+          ],
+          price: 5.99
+        },
+        {
+          id: 'the-roots-reach-hell-first',
+          title: 'The Roots Reach Hell First',
+          subtitle: 'growth begins in the dark',
+          img: 'img/026f80ed9e.jpg',
+          alt: 'Cover of The Roots Reach Hell First — roots spreading down from a small stem in green line on a near-black cover with a deep forest-green title',
+          desc: 'Everything that grows tall goes down first. Into the dark, the silence, the ruin of everything you planned. This book is for the season nobody sees, when you are underground and still growing. The roots reach hell first. That is why the tree stands.',
+          quote: '“Buried is not the same as dead. Ask the seed.”',
+          meta: '60 pages · 12 chapters',
+          inside: [
+            ['Pages', '60'],
+            ['Chapters', '12'],
+            ['First chapter', 'The Bottom'],
+            ['Last chapter', 'Why the Tree Stands'],
+            ['Symbol', 'Roots'],
+            ['Opens with', 'Micah 7:8']
+          ],
+          price: 5.99
+        },
+        {
+          id: 'psalms-for-the-broken',
+          title: 'Psalms for the Broken',
+          subtitle: 'faith for the heartbroken',
+          img: 'img/2bea649cce.jpg',
+          alt: 'Cover of Psalms for the Broken — a single candle in fine gold line on a midnight blue cover with a soft gold title',
+          desc: 'He heals the brokenhearted (Psalms 147:3). Short reflections and prayers for the ones whose faith and heartbreak live in the same chest. Gentle, reverent, hopeful.',
+          quote: '“He healeth the broken in heart, and bindeth up their wounds. — Psalm 147:3”',
+          meta: '60 pages · 12 reflections · 4 parts',
+          inside: [
+            ['Pages', '60'],
+            ['Reflections', '12 — each closing with a prayer'],
+            ['Parts', 'The Breaking · The Night · The Mending · The Morning'],
+            ['Symbol', 'A single candle'],
+            ['Opens with', 'Psalm 147:3']
+          ],
+          price: 5.99
+        },
+        {
+          id: 'healing-in-silence',
+          title: 'Healing in Silence',
+          subtitle: 'getting well where nobody can watch',
+          img: 'img/61b0f4e2f2.jpg',
+          alt: 'Cover of Healing in Silence — a crescent moon and small stars in fine silver line on a soft charcoal cover with a silver title',
+          desc: 'Some people post the healing. You don\u2019t owe anyone the process. This book is about getting quiet, getting distant, and getting well where nobody can watch. The loudest recoveries are the ones nobody sees.',
+          quote: '“Nobody saw me heal. That was the point.”',
+          meta: '60 pages · 12 chapters',
+          inside: [
+            ['Pages', '60'],
+            ['Chapters', '12'],
+            ['First chapter', 'The Vanishing'],
+            ['Last chapter', 'Seen Again'],
+            ['Symbol', 'The moon'],
+            ['Opens with', 'Lamentations 3:26']
+          ],
+          price: 5.99
+        },
+        {
+          id: '30-days-to-move-on',
+          title: '30 Days to Move On',
+          subtitle: 'the walk out, one day at a time',
+          img: 'img/3055dbf516.jpg',
+          alt: 'Cover of 30 Days to Move On — a torn calendar page with the number 30 on a clean cream cover with charcoal numerals',
+          desc: 'Thirty short days. One small act each day. From the first morning you don\u2019t check their page to the first night they don\u2019t cross your mind. The last book in the collection is the first day of the rest of your life.',
+          quote: '“The door did not open for me. So I walked.”',
+          meta: '60 pages · 30 days',
+          inside: [
+            ['Pages', '60'],
+            ['Days', '30 — one entry per day'],
+            ['Each day', 'A short reflection + one small action'],
+            ['First day', 'The First Morning'],
+            ['Last day', 'The First Night'],
+            ['Symbol', 'A torn calendar page'],
+            ['Opens with', 'Philippians 3:13–14']
+          ],
+          price: 5.99
+        }
+      ];
+
+      function money(n) { return '$' + n.toFixed(2); }
+      function priceHtml(n) {
+        var parts = n.toFixed(2).split('.');
+        return '<sup>$</sup>' + parts[0] + '<sup>' + parts[1] + '</sup>';
+      }
+      function byId(id) { return document.getElementById(id); }
+      function productById(id) {
+        for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i];
+        return null;
+      }
+      function esc(s) { return s.replace(/"/g, '&quot;'); }
+      function buyHtml(p) {
+        var plan = PLANS[p.id];
+        return '<a class="btn-buy" href="https://whop.com/checkout/' + plan + '/" target="_blank" rel="noopener">Buy</a>';
+      }
+      function fmtRowHtml(p) {
+        return '<div class="fmt-row"><span class="fmt-label">Ebook<span class="fmt-price">' + money(p.price) + '</span></span></div>';
+      }
+
+      function renderList() {
+        var q = byId('searchInput').value.trim().toLowerCase();
+        var grid = byId('grid');
+        grid.innerHTML = '';
+        var visible = 0;
+        PRODUCTS.forEach(function (p) {
+          var hay = (p.title + ' ' + p.subtitle).toLowerCase();
+          if (q && hay.indexOf(q) === -1) return;
+          visible++;
+          var item = document.createElement('article');
+          item.className = 'product';
+          item.innerHTML =
+            '<button class="cover" type="button" data-open="' + p.id + '" aria-label="View details for ' + esc(p.title) + '">' +
+              '<img loading="lazy" src="' + p.img + '" alt="' + esc(p.alt) + '" loading="lazy" />' +
+            '</button>' +
+            '<div class="info">' +
+              '<h2><a href="#" data-open="' + p.id + '">' + p.title + '</a></h2>' +
+              '<p class="subtitle">' + p.subtitle + '</p>' +
+              '<p class="byline">by Richest</p>' +
+              '<p class="meta">' + p.meta + '</p>' +
+              fmtRowHtml(p) +
+              '<div class="buy-row"><span class="price">' + priceHtml(p.price) + '</span>' + buyHtml(p) + '</div>' +
+            '</div>';
+          grid.appendChild(item);
+        });
+        byId('noResults').classList.toggle('show', visible === 0);
+        byId('resultsCount').innerHTML = visible === 0 ? '' :
+          visible + (visible === 1 ? ' result' : ' results') +
+          (q ? ' <span>for &ldquo;' + esc(byId('searchInput').value.trim()) + '&rdquo;</span>' : '');
+        grid.querySelectorAll('[data-open]').forEach(function (el) {
+          el.addEventListener('click', function (e) {
+            e.preventDefault();
+            openDetail(el.getAttribute('data-open'));
+          });
+        });
+      }
+
+      byId('searchInput').addEventListener('input', renderList);
+      byId('searchBtn').addEventListener('click', renderList);
+
+      /* Detail view */
+      var detailId = null;
+      var panel = byId('detailPanel'), overlay = byId('overlay'), lastFocus = null;
+
+      function renderDetail() {
+        var p = productById(detailId);
+        if (!p) return;
+        var insideHtml = p.inside.map(function (row) {
+          return '<tr><td class="k">' + row[0] + '</td><td>' + row[1] + '</td></tr>';
+        }).join('');
+        byId('detailCard').innerHTML =
+          '<button class="detail-close" id="detailClose" type="button" aria-label="Close details">×</button>' +
+          '<div class="detail-grid">' +
+            '<div class="dcover"><img loading="lazy" src="' + p.img + '" alt="' + esc(p.alt) + '" /></div>' +
+            '<div>' +
+              '<h2 id="detailTitle">' + p.title + '</h2>' +
+              '<p class="dsubtitle">' + p.subtitle + '</p>' +
+              '<p class="dbyline">by Richest</p>' +
+              '<div class="detail-author">' +
+                '<img loading="lazy" class="avatar" src="img/a101201509.jpg" alt="Profile picture of Richest" width="42" height="42" />' +
+                '<div><p class="da-name">Richest</p>' +
+                '<p class="da-handle"><a href="https://www.tiktok.com/@b.right__" target="_blank" rel="noopener">@b.right__</a></p></div>' +
+              '</div>' +
+              '<p class="dmeta">' + p.meta + '</p>' +
+              fmtRowHtml(p) +
+              '<div class="buy-row"><span class="price">' + priceHtml(p.price) + '</span>' + buyHtml(p) + '</div>' +
+              '<table class="inside">' + insideHtml + '</table>' +
+            '</div>' +
+          '</div>' +
+          '<div class="detail-desc">' +
+            '<h3>Product description</h3>' +
+            '<p>' + p.desc + '</p>' +
+            '<blockquote>' + p.quote + '</blockquote>' +
+          '</div>';
+        byId('detailClose').addEventListener('click', closeDetail);
+      }
+
+      function openDetail(id) {
+        detailId = id;
+        lastFocus = document.activeElement;
+        renderDetail();
+        panel.hidden = false;
+        requestAnimationFrame(function () {
+          panel.classList.add('open');
+          overlay.classList.add('open');
+        });
+        document.body.classList.add('locked');
+        byId('detailClose').focus();
+      }
+      function closeDetail() {
+        panel.classList.remove('open');
+        overlay.classList.remove('open');
+        document.body.classList.remove('locked');
+        panel.hidden = true;
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+      overlay.addEventListener('click', function () {
+        closeDetail();
+      });
+      panel.addEventListener('click', function (e) { if (e.target === panel) closeDetail(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && panel.classList.contains('open')) closeDetail();
+      });
+
+      /* Policy pages — Terms of Service, Privacy Policy, Refund Policy, Contact */
+      var POLICIES = {
+        terms: {
+          title: 'Terms of Service',
+          body:
+            '<h3>Who you are buying from</h3>' +
+            '<p>The Richest Collection is a book shop run by Richest, an independent author selling his own books. These terms apply to every book listed in this shop.</p>' +
+            '<h3>What is sold</h3>' +
+            '<ul>' +
+              '<li>Ebook — $5.99, delivered as a download after payment</li>' +
+            '</ul>' +
+            '<p>All prices are in US dollars (USD) and are shown on each book before you buy.</p>' +
+            '<h3>How payment works</h3>' +
+            '<p>Payments are handled by a secure payment provider. This shop page does not take payments itself and does not store your card details. Ebooks are delivered as downloads after payment.</p>' +
+            '<h3>Personal use only</h3>' +
+            '<p>Every book is sold for your personal reading only. You may not copy, redistribute, resell, share, upload, or give away any book or ebook file you buy here, in whole or in part.</p>' +
+            '<h3>Your rights</h3>' +
+            '<p>All books, covers, and text in The Richest Collection are the work of Richest and remain his property. Buying a book gives you the right to read it — it does not transfer any ownership of the work itself.</p>' +
+            '<h3>Questions</h3>' +
+            '<p>For anything about an order or these terms, contact Richest on TikTok at <a href="https://www.tiktok.com/@b.right__" target="_blank" rel="noopener">@b.right__</a> by direct message.</p>'
+        },
+        privacy: {
+          title: 'Privacy Policy',
+          body:
+            '<h3>This shop page collects nothing</h3>' +
+            '<p>This shop page does not collect, store, or share any personal data. There are no accounts to create here, no sign-up forms, and this page sets no tracking cookies. Browsing the shop and reading these pages gives Richest no information about you.</p>' +
+            '<h3>Purchases are handled by a secure payment provider</h3>' +
+            '<p>When you buy a book, the purchase and payment are handled by a secure payment provider:</p>' +
+            '<ul>' +
+              '<li>Your payment details and order information are processed by the secure payment provider under its own privacy policy.</li>' +
+            '</ul>' +
+            '<p>This shop never sees or stores your card details. Any personal information you give during checkout stays with the provider that collected it.</p>' +
+            '<h3>Contact</h3>' +
+            '<p>If you message Richest on TikTok, that conversation is handled by TikTok under TikTok\u2019s privacy policy. For privacy questions, contact Richest on TikTok at <a href="https://www.tiktok.com/@b.right__" target="_blank" rel="noopener">@b.right__</a> by direct message.</p>'
+        },
+        refund: {
+          title: 'Refund Policy',
+          body:
+            '<h3>Ebook downloads</h3>' +
+            '<p>Ebook downloads (PDF/EPUB, $5.99) are <strong>non-refundable once delivered</strong>, because the file is yours to keep as soon as it reaches you.</p>' +
+            '<p>There are two exceptions, and both are always honoured:</p>' +
+            '<ul>' +
+              '<li><strong>Duplicate purchase</strong> — if you are charged twice for the same book, the duplicate charge will be refunded.</li>' +
+              '<li><strong>Faulty file</strong> — if your file is broken, corrupted, or will not open, it will be replaced with a working copy, or refunded if a working copy cannot be provided.</li>' +
+            '</ul>' +
+            '<p>To request a replacement or a refund for a duplicate purchase or faulty file, contact Richest on TikTok at <a href="https://www.tiktok.com/@b.right__" target="_blank" rel="noopener">@b.right__</a> by direct message, with the book title and the date you bought it.</p>'
+        },
+        contact: {
+          title: 'Contact',
+          body:
+            '<h3>Talk to the seller</h3>' +
+            '<p>The Richest Collection is run by Richest, the author of every book in this shop. The way to reach him is on TikTok:</p>' +
+            '<p><a href="https://www.tiktok.com/@b.right__" target="_blank" rel="noopener">@b.right__ on TikTok</a> — send a direct message.</p>' +
+            '<p>Use it for order questions, a duplicate purchase or faulty ebook file (see the <a href="#refund" data-policy="refund">Refund Policy</a>), or anything about the books. Please include the book title and, for order questions, the date you bought it.</p>'
+        }
+      };
+
+      var policyPanel = byId('policyPanel');
+      var policyId = null;
+      var policyLastFocus = null;
+
+      function renderPolicy() {
+        var doc = POLICIES[policyId];
+        if (!doc) return;
+        var others = [['terms', 'Terms of Service'], ['privacy', 'Privacy Policy'], ['refund', 'Refund Policy'], ['contact', 'Contact']]
+          .filter(function (pair) { return pair[0] !== policyId; })
+          .map(function (pair) { return '<a href="#' + pair[0] + '" data-policy="' + pair[0] + '">' + pair[1] + '</a>'; })
+          .join('');
+        byId('policyCard').innerHTML =
+          '<button class="policy-close" id="policyClose" type="button" aria-label="Close">×</button>' +
+          '<a class="policy-back" href="#" id="policyBack">&larr; Back to the shop</a>' +
+          '<h2 id="policyTitle">' + doc.title + '</h2>' +
+          '<p class="policy-updated">The Richest Collection · Richest · Last updated 7 December 2026</p>' +
+          '<div class="policy-body">' + doc.body + '</div>' +
+          '<nav class="policy-nav" aria-label="More policies">' + others + '</nav>';
+        byId('policyClose').addEventListener('click', closePolicy);
+        byId('policyBack').addEventListener('click', function (e) { e.preventDefault(); closePolicy(); });
+        byId('policyCard').querySelectorAll('[data-policy]').forEach(function (el) {
+          el.addEventListener('click', function (e) {
+            e.preventDefault();
+            openPolicy(el.getAttribute('data-policy'), true);
+          });
+        });
+      }
+
+      function openPolicy(id, push) {
+        if (!POLICIES[id]) return;
+        if (!policyPanel.classList.contains('open')) policyLastFocus = document.activeElement;
+        policyId = id;
+        renderPolicy();
+        policyPanel.hidden = false;
+        requestAnimationFrame(function () {
+          policyPanel.classList.add('open');
+          overlay.classList.add('open');
+        });
+        document.body.classList.add('locked');
+        if (push && location.hash !== '#' + id) {
+          try { history.pushState(null, '', '#' + id); } catch (err) { location.hash = id; }
+        }
+        var closeBtn = byId('policyClose');
+        if (closeBtn) closeBtn.focus();
+        policyPanel.scrollTop = 0;
+      }
+      function closePolicy() {
+        if (!policyPanel.classList.contains('open')) return;
+        policyPanel.classList.remove('open');
+        overlay.classList.remove('open');
+        document.body.classList.remove('locked');
+        policyPanel.hidden = true;
+        policyId = null;
+        if (location.hash) {
+          try { history.pushState(null, '', location.pathname + location.search); } catch (err) { location.hash = ''; }
+        }
+        if (policyLastFocus && policyLastFocus.focus) policyLastFocus.focus();
+      }
+
+      document.querySelectorAll('[data-policy]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          openPolicy(el.getAttribute('data-policy'), true);
+        });
+      });
+      policyPanel.addEventListener('click', function (e) { if (e.target === policyPanel) closePolicy(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && policyPanel.classList.contains('open')) closePolicy();
+      });
+      window.addEventListener('hashchange', function () {
+        var id = location.hash.replace('#', '');
+        if (POLICIES[id]) openPolicy(id, false);
+        else if (policyPanel.classList.contains('open')) closePolicy();
+      });
+      window.addEventListener('popstate', function () {
+        var id = location.hash.replace('#', '');
+        if (POLICIES[id]) openPolicy(id, false);
+        else if (policyPanel.classList.contains('open')) closePolicy();
+      });
+
+      renderList();
+
+      /* Open a policy page directly when the page is shared with its link, e.g. #refund */
+      var startHash = location.hash.replace('#', '');
+      if (POLICIES[startHash]) openPolicy(startHash, false);
+    </script>
+  </body>
+</html>
