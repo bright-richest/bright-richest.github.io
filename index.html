@@ -400,6 +400,66 @@
             ['Opens with', 'Philippians 3:13–14']
           ],
           price: 5.99
+        },
+        {
+          id: 'the-quiet-comeback',
+          title: 'The Quiet Comeback',
+          subtitle: 'rebuilding where nobody can see',
+          img: 'img/5be58f9b5a.jpg',
+          alt: 'Cover of The Quiet Comeback — a rising amber half-sun with rays over horizon lines on a deep slate blue cover with an amber title',
+          desc: 'The comeback nobody was invited to. While they waited for your collapse, you were quietly rebuilding the body, the money, the mind. No revenge tour, no announcements. The loudest comeback is the one nobody saw coming.',
+          quote: '“The loudest comeback is the one nobody saw coming.”',
+          meta: '60 pages · 12 chapters · 12 quote pages',
+          inside: [
+            ['Pages', '60'],
+            ['Chapters', '12'],
+            ['Quote pages', '12 — on discipline and patience'],
+            ['Symbol', 'Dawn'],
+            ['Story', 'The private rebuild — quiet wins, counted daily']
+          ],
+          price: 0,
+          free: true,
+          url: 'https://whop.com/the-richest-collection/products/the-quiet-comeback-d2/'
+        },
+        {
+          id: 'know-your-worth',
+          title: 'Know Your Worth',
+          subtitle: 'the standards you keep after',
+          img: 'img/f81bf9170e.jpg',
+          alt: 'Cover of Know Your Worth — a cream hand-mirror in fine line on a deep burgundy cover with a cream title',
+          desc: "Heartbreak taught you what you tolerated. This book is the lesson: the lines you'll never blur again, the peace you'll protect, the love you'll only accept at full price. Knowing your worth isn't pride, it's memory.",
+          quote: '“Knowing your worth isn\u2019t pride. It\u2019s memory.”',
+          meta: '60 pages · 12 chapters · 12 quote pages',
+          inside: [
+            ['Pages', '60'],
+            ['Chapters', '12'],
+            ['Quote pages', '12 — on standards and self-respect'],
+            ['Symbol', 'A mirror'],
+            ['Story', 'Learning to say no softly and mean it']
+          ],
+          price: 0,
+          free: true,
+          url: 'https://whop.com/the-richest-collection/products/know-your-worth-a2/'
+        },
+        {
+          id: 'unbreakable',
+          title: 'Unbreakable',
+          subtitle: 'whole again, softer on purpose',
+          img: 'img/58f080bafd.jpg',
+          alt: 'Cover of Unbreakable — gold kintsugi seam lines on a near-black cover with a gold title',
+          desc: "The closing book of the collection. You loved, you lost, you rebuilt, and you're still kind. That's the achievement. Guarded, not closed. Scarred, not hard. This is what moving on looks like when it's finished: a whole person, soft heart, sharp mind.",
+          quote: '“Guarded, not closed. Scarred, not hard.”',
+          meta: '60 pages · 11 chapters · Final letter',
+          inside: [
+            ['Pages', '60'],
+            ['Chapters', '11'],
+            ['Quote pages', 'On wholeness and forgiving without reopening'],
+            ['Symbol', 'The gold seam'],
+            ['Closes with', 'A final letter to the old self — you, unbreakable']
+          ],
+          price: 0,
+          free: true,
+          url: 'https://whop.com/the-richest-collection/products/unbreakable-73/'
         }
       ];
 
@@ -415,11 +475,20 @@
       }
       function esc(s) { return s.replace(/"/g, '&quot;'); }
       function buyHtml(p) {
+        if (p.free) {
+          return '<a class="btn-buy" href="' + p.url + '" target="_blank" rel="noopener">Buy</a>';
+        }
         var plan = PLANS[p.id];
         return '<a class="btn-buy" href="https://whop.com/checkout/' + plan + '/" target="_blank" rel="noopener">Buy</a>';
       }
       function fmtRowHtml(p) {
+        if (p.free) {
+          return '<div class="fmt-row"><span class="fmt-label">Ebook<span class="fmt-price">Free</span></span></div>';
+        }
         return '<div class="fmt-row"><span class="fmt-label">Ebook<span class="fmt-price">' + money(p.price) + '</span></span></div>';
+      }
+      function priceDisplay(p) {
+        return p.free ? 'Free' : priceHtml(p.price);
       }
 
       function renderList() {
@@ -443,7 +512,7 @@
               '<p class="byline">by Richest</p>' +
               '<p class="meta">' + p.meta + '</p>' +
               fmtRowHtml(p) +
-              '<div class="buy-row"><span class="price">' + priceHtml(p.price) + '</span>' + buyHtml(p) + '</div>' +
+              '<div class="buy-row"><span class="price">' + priceDisplay(p) + '</span>' + buyHtml(p) + '</div>' +
             '</div>';
           grid.appendChild(item);
         });
@@ -487,7 +556,7 @@
               '</div>' +
               '<p class="dmeta">' + p.meta + '</p>' +
               fmtRowHtml(p) +
-              '<div class="buy-row"><span class="price">' + priceHtml(p.price) + '</span>' + buyHtml(p) + '</div>' +
+              '<div class="buy-row"><span class="price">' + priceDisplay(p) + '</span>' + buyHtml(p) + '</div>' +
               '<table class="inside">' + insideHtml + '</table>' +
             '</div>' +
           '</div>' +
