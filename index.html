@@ -475,8 +475,9 @@
       }
       function esc(s) { return s.replace(/"/g, '&quot;'); }
       function buyHtml(p) {
-        var plan = PLANS[p.id];
-        return '<a class="btn-buy" href="https://whop.com/checkout/' + plan + '/" target="_blank" rel="noopener">Buy</a>';
+        var files = {'hard-truths':'hard-truths-for-soft-hearts','letters':'letters-i-never-sent'};
+        var slug = files[p.id] || p.id;
+        return '<a class="btn-buy" href="books/' + slug + '.pdf" download>Download PDF</a>';
       }
       function fmtRowHtml(p) {
         return '<div class="fmt-row"><span class="fmt-label">Ebook<span class="fmt-price">FREE</span></span></div>';
